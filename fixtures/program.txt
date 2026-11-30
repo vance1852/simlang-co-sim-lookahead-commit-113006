@@ -1,0 +1,4 @@
+model lift sends reached to load delay >= 2;
+model load sends settled to lift delay >= 1;
+publish after settled; irreversible publish;
+model note independent;

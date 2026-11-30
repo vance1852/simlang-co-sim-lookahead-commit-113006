@@ -1,0 +1,54 @@
+{
+  "targets": {
+    "desk": {
+      "rollback": 4,
+      "buffer": 4,
+      "conservative": true,
+      "optimistic": true
+    }
+  },
+  "clock": {
+    "mustReportBy": 11
+  },
+  "links": {
+    "lift-load": 2,
+    "load-lift": 1
+  },
+  "events": [
+    {
+      "device": "load",
+      "kind": "preview",
+      "at": 8,
+      "run": "r1",
+      "dependsThrough": 7
+    },
+    {
+      "device": "lift",
+      "kind": "message",
+      "at": 6,
+      "received": 9,
+      "name": "reached",
+      "run": "r1"
+    },
+    {
+      "device": "lift",
+      "kind": "horizon",
+      "at": 10,
+      "received": 10,
+      "run": "r1"
+    },
+    {
+      "device": "load",
+      "kind": "horizon",
+      "at": 10,
+      "received": 10,
+      "run": "r1"
+    },
+    {
+      "device": "note",
+      "kind": "published",
+      "at": 7,
+      "run": "r1"
+    }
+  ]
+}
